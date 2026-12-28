@@ -30,7 +30,7 @@ app.message(/done (.+)/i, ({context, say}) => {
   todo.done(taskName);
   say(`完了にしました: ${taskName}`);
 });
- 
+
 app.message(/del (.+)/i, ({context, say}) => {
   const taskName = context.matches[1].trim();
   todo.del(taskName);
@@ -38,11 +38,21 @@ app.message(/del (.+)/i, ({context, say}) => {
 });
 
 app.message(/^list/i, ({context, say}) => {
-  say(todo.list().join('\n'));
+  let tasks = todo.list();
+  if (tasks.length === 0) {
+    say('(TODOはありません)');
+  } else {
+    say(todo.list().join('\n'));
+  }
 });
 
-app.message(/donelist/i, ({context, say}) => {
-  say(todo.donelist().join('\n'));
+app.message(/^donelist/i, ({context, say}) => {
+  let sendMessage =  todo.donelist().join('\n');
+  if (sendMessage === '') {
+    say('(完了した TODO はありません)');
+  } else {
+    say(sendMessage);
+  }
 });
 
 app.start();
